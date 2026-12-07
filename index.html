@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>로봇 엔지니어 포트폴리오</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d14,#e8ebf5);--mute:light-dark(#4a5068,#a3aac4);--zone:light-dark(#eef2ff,#121831);--line:light-dark(#d5dcf3,#26304f);--blue:light-dark(#1240e0,#5b7dff);--strip:#1240e0;--hot:light-dark(#c2410c,#ff7a45)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Pretendard",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.alt{background:var(--zone)}
+.wrap{max-width:1240px;margin:0 auto}
+.en{font-family:"Space Grotesk","Pretendard",sans-serif}
+.strip{background:var(--strip);color:#fff;padding:14px max(5vw,16px);position:sticky;top:0;z-index:10}
+.strip .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}
+.strip b{font-size:18px}
+.strip a{color:#fff}
+nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px}
+nav a{text-decoration:none;opacity:.92;flex:none}
+nav a:hover{opacity:1;text-decoration:underline}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.15;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+h2{font-size:clamp(26px,3vw,34px);line-height:1.2;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+h3{font-size:19px;margin:28px 0 10px}
+p{margin:0 0 12px;max-width:68ch}
+.lead{font-size:18px;color:var(--mute)}
+.sub{font-size:17px;color:var(--mute);margin-bottom:4px}
+.head{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.facts{margin:0;border-top:2px solid var(--ink)}
+.facts div{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.facts dt{color:var(--mute);font-size:14px;font-weight:600;padding-top:2px}
+.facts dd{margin:0;font-weight:600;line-height:1.45}
+.facts a{color:inherit}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(24px,3vw,40px)}
+.card{border:1px solid var(--line);background:var(--bg);padding:18px;display:block;color:inherit;text-decoration:none}
+a.card:hover{border-color:var(--blue)}
+.card .k{font-size:14px;color:var(--blue);font-weight:600}
+.card b{display:block;font-size:17px;line-height:1.35;margin:2px 0 6px}
+.card p{font-size:15px;color:var(--mute);margin:0}
+.note{font-size:14px;color:var(--mute);margin-top:12px}
+.tbl{overflow-x:auto;margin-top:16px}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--bg)}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--mute);font-weight:600;border-bottom:2px solid var(--ink)}
+td:first-child{font-weight:600}
+td:last-child{white-space:nowrap}
+td a{color:var(--blue);font-weight:600}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.meta{list-style:none;padding:0;margin:14px 0;display:grid;gap:6px;font-size:15px}
+.meta li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:8px}
+.meta b{color:var(--mute);font-weight:600}
+.steps{padding-left:1.2em;margin:0;display:grid;gap:8px}
+.steps li::marker{color:var(--blue);font-weight:700}
+.panel{border:1px solid var(--line);background:var(--bg);padding:18px}
+.panel h3:first-child{margin-top:0}
+.panel p{font-size:15px}
+.shot{display:block;width:100%;height:auto;border:1px solid var(--line);margin:8px 0 6px}
+.ts{display:grid;margin-top:6px}
+.ts div{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.ts div b{color:var(--blue)}
+.stack{margin:16px 0 0;border-top:2px solid var(--ink)}
+.stack div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.stack dt{color:var(--mute);font-size:14px;font-weight:600;padding-top:2px}
+.stack dd{margin:0}
+footer{background:var(--strip);color:#fff}
+footer a{color:#fff}
+footer p{max-width:none;margin:0}
+a:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+@media(prefers-color-scheme:dark){.shot{filter:brightness(.88)}}
+:root[data-theme=dark] .shot{filter:brightness(.88)}
+:root[data-theme=light] .shot{filter:none}
+@media(min-width:901px){.proj>.panel{position:sticky;top:76px}}
+@media print{:root{color-scheme:light}body{font-size:12.5px}.strip,nav{position:static}.strip nav{display:none}.band{padding:16px 0}.alt{background:none}section{break-inside:auto}#stack,#other,#mech .cards{break-inside:avoid}.card,.panel,tr,.ts div{break-inside:avoid}h2,h3{break-after:avoid}.proj>.panel{position:static}.shot{filter:none;max-width:420px}a{color:inherit;text-decoration:none}footer{background:none;color:#000}footer a{color:#000}body .head,body .proj{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px}body .cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}.card{padding:10px}h1{font-size:28px}h2{font-size:20px}h3{font-size:14px;margin:12px 0 4px}p{margin-bottom:6px}.lead{font-size:13.5px}.facts div{padding:5px 0}#fit thead{display:table-header-group}#fit tr{display:table-row}#fit td{border-bottom:1px solid var(--line)}th,td{padding:5px 8px}}
+@media(max-width:900px){.head,.proj{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:14px}th,td{padding:8px 6px}#fit thead{display:none}#fit tr{display:grid;grid-template-columns:minmax(0,1fr) auto;border-bottom:1px solid var(--line)}#fit td{border:0}#fit td:nth-child(2){grid-column:1/-1;order:3;color:var(--mute);padding-top:0}nav{gap:2px 14px;font-size:14px}nav a{padding:4px 0}.stack div{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+</head>
+<body>
+<header class="strip"><div class="wrap">
+<b>포트폴리오 <span class="en" style="font-weight:500;opacity:.85">· 로봇 기술지원·개발</span></b>
+<nav aria-label="섹션">
+<a href="#fit">직무 역량</a><a href="#hid">HID 장치</a><a href="#anat">3D 해부</a><a href="#travel">여행 루트</a><a href="#mech">기계공학</a><a href="#stack">기술</a>
+</nav>
+</div></header>
+
+<main>
+<section class="band"><div class="wrap">
+<div class="head">
+<div>
+<h1>기계를 이해하고, 원인을 끝까지 찾아 고치는 로봇 엔지니어</h1>
+<p class="lead">추력 측정대를 직접 설계해 센서로 값을 재 봤고, PC와 통신하는 입력 장치와 3D 해부 학습 페이지, AI 여행 루트 서비스를 만들었습니다. 장치가 멈췄을 때 어떤 상태로 남는지, 3D 공간에서 두 물체가 얼마나 가까운지 따져 보는 일을 좋아합니다.</p>
+</div>
+<dl class="facts">
+<div><dt>지원 분야</dt><dd>로봇 기술지원 · 로봇 SW·HW 개발 (2026 신입)</dd></div>
+<div><dt>학력</dt><dd>4년제 대학 기계공학과 졸업 (2026.2)</dd></div>
+<div><dt>교육</dt><dd>SSAFY 16기 Python 과정 (비전공 트랙)</dd></div>
+<div><dt>자격 준비</dt><dd>컴퓨터활용능력 1급 실기 · 일반기계기사 · 정보처리기사 · AICE (취득 예정)</dd></div>
+<div><dt>GitHub</dt><dd><a class="en" href="https://github.com/lmg3111977">github.com/lmg3111977</a></dd></div>
+</dl>
+</div>
+<div class="cards">
+<a class="card" href="#hid"><span class="k">펌웨어 · 통신</span><b>USB HID 입력 장치</b></a>
+<a class="card" href="#anat"><span class="k">3D 기하 · 시각화</span><b>손·아래팔 3D 해부 학습 페이지</b></a>
+<a class="card" href="#travel"><span class="k">설계 · 배포</span><b>AI 여행 루트 추천 서비스</b></a>
+</div>
+<p class="note">저장소는 비공개입니다. 면접에서 코드와 실행 화면을 직접 보여 드릴 수 있습니다.</p>
+</div></section>
+
+<section class="band alt" id="fit"><div class="wrap">
+<h2>직무 역량별 근거</h2>
+<div class="tbl"><table>
+<thead><tr><th>요구 역량</th><th>근거</th><th>프로젝트</th></tr></thead>
+<tbody>
+<tr><td>로봇 HW·SW 이해</td><td>추력 측정대의 구조·재료를 정하고 로드셀로 측정, 아두이노 입력 장치 설계</td><td><a href="#mech">측정대</a>, <a href="#hid">HID</a></td></tr>
+<tr><td>제어·응용 SW</td><td>PC 명령을 장치 동작으로 바꾸는 펌웨어와 통신 규칙, 비상 정지 설계</td><td><a href="#hid">HID</a></td></tr>
+<tr><td>3D 기하·좌표계</td><td>3D 모형 사이 거리 계산, 서로 다른 3D 자료의 좌표 맞춤, 단면 보기</td><td><a href="#anat">3D 해부</a></td></tr>
+<tr><td>장애 진단</td><td>통신이 끊겼다 다시 연결될 때 눌린 입력부터 풀고 이어 가기</td><td><a href="#hid">HID</a></td></tr>
+<tr><td>기술 문서 작성</td><td>설계 문서와 결정 기록, 트러블슈팅 기록</td><td><a href="#travel">여행 루트</a></td></tr>
+</tbody>
+</table></div>
+</div></section>
+
+<section class="band" id="hid"><div class="wrap proj">
+<div>
+<h2>USB HID 입력 장치</h2>
+<p class="sub">통신이 끊겨도 키가 눌린 채 남지 않게 만들었습니다</p>
+<p>컴퓨터계측 수업에서 버튼 디바운스(눌림 신호의 떨림 제거)를 실험하다가, PC에 키보드·마우스로 인식되는 Arduino Leonardo 보드로 입력 장치를 직접 만들어 보기 시작했습니다. PC 프로그램이 보낸 명령대로 키와 마우스를 움직이는 장치입니다.</p>
+<ul class="meta">
+<li><b>기간</b> 2026년 4월 ~ (진행 중)</li>
+<li><b>형태</b> 개인 프로젝트</li>
+<li><b>내 역할</b> 설계·초기 코드·검증은 직접, 이후 구현은 AI와 함께</li>
+<li><b>기술</b> <span class="en">Arduino C++, Python, PyQt6</span></li>
+</ul>
+<h3>문제</h3>
+<p>장치가 키를 누른 상태에서 PC와 연결이 끊기면, 키가 계속 눌린 채로 남습니다. 그래서 기능보다 이 문제를 먼저 풀었습니다.</p>
+<h3>한 일</h3>
+<p>전원을 넣고 몇 초 동안은 명령을 받지 않게 해 장치를 다시 프로그래밍할 틈을 두었습니다. 킬 스위치나 비상 정지가 들어오면 눌린 키를 모두 놓고, PC 응답이 3초 동안 없으면 장치가 스스로 멈춥니다. 케이블을 다시 꽂으면 눌려 있던 입력부터 풀고 이어 갑니다. PC와 장치 사이에는 직접 정한 통신 규칙을 쓰고, 받은 내용이 깨지지 않았는지 확인합니다.</p>
+<h3>배운 점</h3>
+<p>안전 기능은 "연결이 끊기면 장치에 무엇이 남는가"에서 시작해야 합니다. 로봇의 비상 정지도 같은 질문에서 출발한다고 생각합니다.</p>
+</div>
+<div class="panel">
+<h3>트러블슈팅: 멈췄는데 다시 실행되던 문제</h3>
+<div class="ts">
+<div><b>현상</b><span>편집 화면에서 정지한 직후, 예약돼 있던 실행이 이전 작업을 다시 시작했습니다.</span></div>
+<div><b>원인</b><span>같은 예약 규칙이 편집 화면과 실행 화면에 따로 있었고, 실행 화면에 넣은 수정이 편집 화면에는 빠져 있었습니다.</span></div>
+<div><b>해결</b><span>규칙을 한 곳으로 모아 두 화면이 같이 쓰게 하고, 같은 문제가 다시 생기는지 확인하는 테스트를 더했습니다.</span></div>
+</div>
+</div>
+</div></section>
+
+<section class="band alt" id="anat"><div class="wrap proj">
+<div>
+<h2>손·아래팔 3D 해부 학습 페이지</h2>
+<p class="sub">3D 모형 사이 최단 거리를 계산하고, 서로 다른 자료의 좌표를 맞췄습니다</p>
+<p>손가락부터 팔꿈치까지의 경혈 위치와 그 아래 신경·혈관·뼈를 3D로 보여 주는 학습용 페이지입니다. 파일 하나로 인터넷 없이 열립니다.</p>
+<ul class="meta">
+<li><b>기간</b> 2026년 11월 ~ 12월</li>
+<li><b>형태</b> 개인 프로젝트</li>
+<li><b>내 역할</b> 요구·설계·검증은 직접, 구현은 AI와 함께</li>
+<li><b>기술</b> <span class="en">three.js, Python, Blender</span></li>
+</ul>
+<h3>문제</h3>
+<p>책의 그림은 평면이라, 경혈 바로 아래에 어떤 신경과 혈관이 얼마나 가까이 지나는지 알기 어렵습니다.</p>
+<h3>한 일</h3>
+<p>공개 3D 해부 자료 3개를 비교해, 신경·혈관이 뼈·근육과 같은 좌표에 들어 있는 자료를 골랐습니다. 다른 자료와 합칠 때는 위치 오차를 1~2 mm 안으로 맞췄습니다. 점을 고르면 가장 가까운 신경·혈관까지 거리가 바로 나오도록, 3D 모형을 상자 단위로 나눠 빠르게 찾는 구조(BVH)를 썼습니다. 팔을 잘라 속을 보는 단면 보기도 넣었습니다.</p>
+<h3>결과</h3>
+<p>자동 테스트를 통과했고, 화면에 나오는 숫자는 모두 조사 자료와 대조했습니다.</p>
+<h3>배운 점</h3>
+<p>모형 사이 거리 계산과 좌표 맞춤을 직접 해 보면서, 로봇의 충돌 검사와 센서 좌표계에 관심이 생겼습니다.</p>
+</div>
+<div class="panel">
+<h3>실제 화면</h3>
+<img class="shot" src="img/anat-3d.jpg" width="1200" height="512" alt="손·아래팔 3D 모형의 손목 부분. 경혈 점들이 찍혀 있고, 고른 점에서 가까운 손가락동맥·요골동맥·요골에 이름표가 화살표로 붙어 있다">
+<p class="note">손목의 경혈 하나를 고른 화면입니다. 가까운 동맥과 뼈에 이름표가 붙고, 2 mm 이내면 "접촉 수준", 5 mm 이내면 "가까움"으로 표시합니다.</p>
+<p><a href="img/anat-section-full.jpg">단면 보기 화면 크게 보기</a></p>
+<h3>트러블슈팅: 깊이 들어가면 경고가 꺼지던 문제</h3>
+<div class="ts">
+<div><b>현상</b><span>신경 층을 지나 더 깊이 들어가면 경고가 사라졌습니다.</span></div>
+<div><b>원인</b><span>끝점 하나의 위치만 보고 판단했습니다.</span></div>
+<div><b>해결</b><span>지나온 경로 전체를 보도록 고쳤습니다.</span></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="travel"><div class="wrap proj">
+<div>
+<h2>AI 여행 루트 추천 서비스</h2>
+<p class="sub">설계 문서로 시작해 실제 주소에 배포했습니다</p>
+<p>일본(오사카, 도쿄)에 가는 한국인 여행자에게 AI가 여행 루트를 추천하는 웹서비스입니다.</p>
+<ul class="meta">
+<li><b>기간</b> 2026년 12월 ~ (진행 중)</li>
+<li><b>형태</b> 개인 프로젝트</li>
+<li><b>내 역할</b> 요구·설계·검증은 직접, 구현은 AI와 함께</li>
+<li><b>기술</b> <span class="en">FastAPI, Vue, Google Maps API</span></li>
+</ul>
+<h3>문제</h3>
+<p>여행 루트는 장소, 이동 시간, 비용이 함께 맞아야 쓸모가 있습니다. 바로 만들기 시작하면 외부 API 약관이나 비용 문제를 뒤늦게 발견하기 쉽습니다.</p>
+<h3>한 일</h3>
+<p>코드를 쓰기 전에 설계를 5단계로 나눠 끝냈고, 결정마다 이유를 적은 기록이 42건입니다. 이 과정에서 구글 장소 정보는 저장할 수 없고, 구글 경로 검색이 일본 대중교통을 지원하지 않는다는 점을 미리 찾아 설계에 반영했습니다. 기능을 하나씩 끝까지 완성하며 만들고 있고, 개발 중에는 녹화해 둔 AI 응답을 써서 유료 호출 없이 작업합니다.</p>
+<h3>결과</h3>
+<p>첫 기능(추천 결과를 받아 지도에 장소를 차례로 찍기)을 서버는 Cloud Run, 화면은 Cloudflare에 배포하고 실제 주소에서 동작을 확인했습니다.</p>
+<h3>배운 점</h3>
+<p>결정한 이유를 적어 두면 나중에 문제가 생겼을 때 되짚기 쉽습니다. 현장 대응 문서도 그렇게 쓰고 싶습니다.</p>
+</div>
+<div class="panel">
+<h3>설계 5단계</h3>
+<ol class="steps">
+<li>문제 정의: 대상 사용자와 성공 기준</li>
+<li>검증: 필요한 외부 API와 약관 확인</li>
+<li>MVP 범위: 할 것과 안 할 것</li>
+<li>설계: 화면 흐름, 기술, 데이터, API</li>
+<li>구현 계획: 끝까지 동작하는 기능 순서</li>
+</ol>
+</div>
+</div></section>
+
+<section class="band alt" id="mech"><div class="wrap">
+<h2>기계공학 경험</h2>
+<div class="cards">
+<div class="card"><span class="k">로켓 동아리</span><b>로드셀 추력 측정대</b><p>로켓 추력을 재는 측정대를 3D로 설계해 만들었습니다. 강도 등을 따져 구조와 재료를 정하고, 로드셀로 추력을 쟀습니다.</p></div>
+<div class="card"><span class="k">팀 프로젝트</span><b>공기질 감지·자동 제어</b><p>미세먼지·CO₂ 센서 값에 따라 아두이노가 공조와 창문을 움직이는 시스템입니다. 6~7명 팀의 일정과 역할 조율을 맡았습니다.</p></div>
+<div class="card"><span class="k">수업</span><b>재료시험 · 수치해석</b><p>인장·경도·휨 시험으로 재료 특성을 구하고, MATLAB으로 방정식과 좌표 변환을 풀었습니다.</p></div>
+</div>
+<p class="note">교육: 기계진동제어 교육, 미래 모빌리티 교육</p>
+</div></section>
+
+<section class="band" id="other"><div class="wrap">
+<h2>그 밖의 프로젝트</h2>
+<p><b>SSAFY 자율주행 레이스 (3명 팀).</b> 설계 아이디어와 구현을 맡았습니다. 주행 기록을 그림으로 그려 주는 디버깅 도구를 만들어, 숫자만 보고 추측하지 않고 문제를 눈으로 확인할 수 있게 했습니다.</p>
+</div></section>
+
+<section class="band alt" id="stack"><div class="wrap">
+<h2>기술</h2>
+<dl class="stack">
+<div><dt>언어</dt><dd class="en">Python · C/C++ · JavaScript</dd></div>
+<div><dt>하드웨어</dt><dd>Arduino · 시리얼 통신</dd></div>
+<div><dt>3D</dt><dd class="en">three.js · Blender</dd></div>
+<div><dt>앱 · 웹</dt><dd class="en">PyQt6 · FastAPI · Vue</dd></div>
+<div><dt>배포 · 도구</dt><dd class="en">Git · pytest · Cloud Run · Cloudflare</dd></div>
+</dl>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+<p>기계공학과 졸업 · SSAFY 16기 · <a href="https://github.com/lmg3111977">github.com/lmg3111977</a></p>
+</div></footer>
+</body>
+</html>
