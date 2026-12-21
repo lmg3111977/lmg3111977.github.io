@@ -36,5 +36,5 @@ https://lmg3111977.github.io/ 에 공개되는 사이트입니다. main 브랜�
 - index.html은 자기소개와 공통 화면, style.css는 테마와 반응형 레이아웃, app.js는 목록과 상세 이동을 담당합니다.
 - 보드와 지도 SVG는 소개용으로 그린 일러스트입니다.
 - [구름언덕 마을](https://github.com/lmg3111977/cloudhill-chrome)의 낮과 밤 풍경, 새 탭 화면과 [이륙하라 16기](https://github.com/lmg3111977/ssafy-live-wallpaper-downloads)의 배경화면을 사용했습니다.
-- 이 저장소는 공개입니다. 실명과 연락처 같은 개인정보는 넣지 않습니다.
+- 이 저장소는 공개입니다. 실명, 전화번호 같은 개인정보는 넣지 않습니다. 공개하는 연락처는 이메일 하나입니다.
 - googlef49df39d4f6ca765.html은 Google Search Console 소유 확인 파일이므로 지우지 마세요.
