@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>로봇 엔지니어 포트폴리오</title>
+<!-- portfolio.pdf의 원본. 작품 내용은 projects.js, 판 그림은 parts.js에서 읽는다. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; color: #14304a; font: 400 10.4pt/1.65 "IBM Plex Sans KR", "Malgun Gothic", sans-serif; word-break: keep-all; -webkit-print-color-adjust: exact; }
+h1, h2, h3, p, dl, dd, ul { margin: 0; padding: 0; }
+a { color: inherit; text-underline-offset: 3px; }
+.page { position: relative; width: 210mm; height: 297mm; padding: 15mm 16mm 16mm; overflow: hidden; break-after: page; }
+.page:last-child { break-after: auto; }
+.foot { position: absolute; left: 16mm; right: 16mm; bottom: 8mm; display: flex; justify-content: space-between; color: #46606f; font-size: 8pt; }
+h1 { font-size: 30pt; line-height: 1.18; letter-spacing: -.045em; }
+h2 { font-size: 21pt; line-height: 1.2; letter-spacing: -.035em; }
+h3 { font-size: 11pt; line-height: 1.4; margin-bottom: 1mm; }
+.soft { color: #46606f; }
+.lead { font-size: 11pt; margin-top: 2mm; }
+img { display: block; width: 100%; object-fit: cover; border-radius: 1mm; }
+.tiles { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4mm; margin-top: 6mm; }
+.tiles a { text-decoration: none; grid-column: span 4; }
+.tiles a:nth-child(1) { grid-column: span 7; }
+.tiles a:nth-child(2) { grid-column: span 5; }
+.tiles a:nth-child(-n+2) img { height: 70mm; }
+.tiles img { height: 37mm; }
+.tiles b { display: block; margin-top: 1.5mm; font-size: 10.5pt; line-height: 1.35; }
+.tiles span { display: block; color: #46606f; font-size: 8.6pt; line-height: 1.5; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm 9mm; }
+.about { margin-top: 8mm; padding-top: 5mm; border-top: .3mm solid #a9bbbd; }
+.about p + p { margin-top: 2mm; }
+dl div { display: grid; grid-template-columns: 19mm 1fr; gap: 3mm; padding: 1.3mm 0; border-bottom: .2mm solid #a9bbbd; }
+dt { color: #46606f; }
+.top { display: grid; grid-template-columns: 80mm 1fr; gap: 6mm; margin-top: 6mm; }
+.top img { max-height: 62mm; }
+.top dl { margin-top: 3mm; font-size: 9.2pt; }
+.stage { position: relative; height: 98mm; }
+.stage svg { position: absolute; left: 0; top: 0; height: 100%; }
+.stage div { position: absolute; left: 55mm; right: 0; transform: translateY(-50%); padding-left: 6mm; line-height: 1.4; }
+.stage div::before { content: ""; position: absolute; left: 0; top: 50%; width: 4.5mm; border-top: .3mm solid; }
+.stage b, .stage span { display: block; }
+.stage span { color: #46606f; font-size: 8.8pt; }
+.text { margin-top: 6mm; padding-top: 5mm; border-top: .3mm solid #a9bbbd; }
+.fix { margin-top: 6mm; padding: 4mm 5mm; background: #e6eeed; border-radius: 1mm; }
+.fix.pic { display: grid; grid-template-columns: 1fr 62mm; gap: 6mm; align-items: center; }
+.fix dl div { grid-template-columns: 11mm 1fr; border: 0; padding: .6mm 0; }
+.fix dt { font-weight: 700; color: inherit; }
+.note { font-size: 7.6pt; color: #46606f; margin-top: 1.5mm; line-height: 1.5; }
+.half { font-size: 9.4pt; line-height: 1.55; }
+.half h2 { font-size: 18pt; }
+.half .top { grid-template-columns: 82mm 1fr; margin-top: 3mm; }
+.half .top img { height: 50mm; }
+.half .top dl { margin-top: 1.5mm; }
+.half .top dl div { padding: 1mm 0; }
+.half .stage { height: 71mm; }
+.half .stage div { left: 41mm; }
+.half .two { margin-top: 3mm; }
+.half + .half { margin-top: 5mm; padding-top: 5mm; border-top: .3mm solid #a9bbbd; }
+table { width: 100%; border-collapse: collapse; margin-top: 3mm; }
+td { padding: 2.4mm 4mm 2.4mm 0; border-bottom: .2mm solid #a9bbbd; vertical-align: top; }
+td:first-child { width: 34mm; font-weight: 700; }
+td:last-child { width: 30mm; padding-right: 0; color: #46606f; }
+.part { margin-top: 9mm; }
+.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8mm; margin-top: 3mm; }
+</style>
+</head>
+<body>
+<script src="projects.js"></script>
+<script src="parts.js"></script>
+<script>
+const site = 'https://lmg3111977.github.io/'
+// 웹 상세 화면에 없고 PDF에만 싣는 내용
+const more = {
+  hid: {
+    period: '2026년 4월 ~ (진행 중)',
+    fix: ['멈췄는데 다시 실행되던 문제',
+      '편집 화면에서 정지한 직후, 예약돼 있던 실행이 이전 작업을 다시 시작했습니다.',
+      '같은 예약 규칙이 편집 화면과 실행 화면에 따로 있었고, 실행 화면에 넣은 수정이 편집 화면에는 빠져 있었습니다.',
+      '규칙을 한 곳으로 모아 두 화면이 같이 쓰게 하고, 같은 문제가 다시 생기는지 확인하는 테스트를 더했습니다.'],
+    learned: '안전 기능은 "연결이 끊기면 장치에 무엇이 남는가"에서 시작해야 합니다. 로봇의 비상 정지도 같은 질문에서 출발한다고 생각합니다.'
+  },
+  anatomy: {
+    period: '2026년 11월 ~ 12월',
+    fix: ['깊이 들어가면 경고가 꺼지던 문제',
+      '신경 층을 지나 더 깊이 들어가면 경고가 사라졌습니다.',
+      '끝점 하나의 위치만 보고 판단했습니다.',
+      '지나온 경로 전체를 보도록 고쳤습니다.'],
+    picture: ['img/anat-section-full.jpg', '단면 보기 화면 크게 보기'],
+    learned: '모형 사이 거리 계산과 좌표 맞춤을 직접 해 보면서, 로봇의 충돌 검사와 센서 좌표계에 관심이 생겼습니다.'
+  },
+  travel: {
+    period: '2026년 12월 ~ (진행 중)',
+    fix: ['코드를 쓰기 전에 찾은 두 가지 제약',
+      '바로 만들기 시작하면 외부 API의 약관이나 비용 문제를 뒤늦게 발견하기 쉽습니다.',
+      '구글 장소 정보는 저장할 수 없고, 구글 경로 검색은 일본 대중교통을 지원하지 않았습니다.',
+      '문제 정의, 검증, 범위, 설계, 구현 계획의 5단계로 먼저 설계해 두 제약을 반영했습니다. 결정마다 이유를 적은 기록이 42건입니다.'],
+    labels: ['위험', '확인', '대응'],
+    learned: '결정한 이유를 적어 두면 나중에 문제가 생겼을 때 되짚기 쉽습니다. 현장 대응 문서도 그렇게 쓰고 싶습니다.'
+  }
+}
+const colors = { in: ['#efb92e', '#b98a14'], think: ['#2f6fb4', '#1d4c82'], safe: ['#cc4a33', '#94301f'], out: ['#f6f9f8', '#b9c7c9'] }
+const picture = p => `<img src="assets/${p.image}" alt="${p.alt}" style="object-position:${p.at || '50% 50%'}">`
+// 웹의 분해도를 모두 펼친 상태로 그린다.
+function stage({ layers, image, at = '50% 50%' }) {
+  const crop = at.split(' ').map((v, i) => 'xY'[i] + ['Min', 'Mid', 'Max'][Math.round(parseFloat(v) / 50)]).join('')
+  const plates = layers.map(([kind, motif], i) => `${i < 3 ? `<path d="M-138 ${i * 112 + 77}v98M138 ${i * 112 + 77}v98" stroke="${K}" stroke-width="1.5" stroke-dasharray="7 5"/>` : ''}
+    <g transform="translate(0 ${i * 112 + 1})"><path d="M-138 62L0 124L138 62v14L0 138L-138 76Z" fill="${colors[kind][1]}" stroke="${K}" stroke-width="1.5" stroke-linejoin="round"/>
+    <g transform="matrix(.69 .31 -.69 .31 0 0)"><rect width="200" height="200" fill="${colors[kind][0]}"/>
+    ${motif === '@' ? `<image href="assets/${image}" width="200" height="200" preserveAspectRatio="${crop} slice"/>` : motifs[motif]}
+    <rect width="200" height="200" fill="none" stroke="${K}" stroke-width="2"/></g></g>`)
+  return `<div class="stage"><svg viewBox="-140 0 280 476">${plates.reverse().join('')}</svg>` +
+    layers.map((l, i) => `<div style="top:${(i * 112 + 68) / 4.76}%"><b>${l[2]}</b><span>${l[3]}</span></div>`).join('') + '</div>'
+}
+const heading = p => `<h2>${p.title}</h2><p class="lead">${p.summary}</p>`
+const facts = p => {
+  const [form, mine] = (p.role || '').split(' · ')
+  const rows = [['기간', more[p.id]?.period], ['형태', form], ['내 역할', mine], ['기술', p.stack.join(', ')],
+    ['웹에서', `<a href="${site}#project/${p.id}">움직이는 분해도 보기</a>`],
+    ['저장소', p.repo && `<a href="https://github.com/lmg3111977/${p.repo}">${p.repo}</a>`]]
+  return `<dl>${rows.filter(r => r[1]).map(r => `<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('')}</dl>`
+}
+const top_ = p => `<div class="top"><div>${picture(p)}${p.note ? `<p class="note">${p.note}</p>` : ''}${facts(p)}</div>${stage(p)}</div>`
+const sections = p => p.sections.map(s => `<div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('')
+function full(p) {
+  const m = more[p.id], names = m.labels || ['현상', '원인', '해결']
+  return `${heading(p)}${top_(p)}
+    <div class="text two">${sections(p)}<div><h3>배운 점</h3><p>${m.learned}</p></div></div>
+    <div class="fix ${m.picture ? 'pic' : ''}"><div><h3>${m.fix[0]}</h3><dl>${names.map((n, i) => `<div><dt>${n}</dt><dd>${m.fix[i + 1]}</dd></div>`).join('')}</dl></div>
+    ${m.picture ? `<a href="${site}${m.picture[0]}"><img src="${m.picture[0]}" alt=""><span class="note">${m.picture[1]}</span></a>` : ''}</div>`
+}
+const half = p => `<section class="half">${heading(p)}${top_(p)}<div class="two">${sections(p)}</div></section>`
+const by = Object.fromEntries(projects.map(p => [p.id, p]))
+
+const cover = `<h1>원인을 끝까지 찾는 로봇 엔지니어</h1>
+<p class="lead soft">만든 것들입니다. 결과 사진과 분해도로 보여드립니다.</p>
+<div class="tiles">${projects.map(p => `<a href="${site}#project/${p.id}">${picture(p)}<b>${p.title}</b><span>${p.summary}</span></a>`).join('')}</div>
+<div class="about two"><div><h3>기계공학과 졸업, SSAFY 16기</h3>
+<p>추력 측정대를 직접 설계해 센서로 값을 재 봤고, PC와 통신하는 입력 장치와 3D 해부 학습 도구, AI 여행 루트 서비스를 만들었습니다.</p>
+<p>장치가 멈췄을 때 어떤 상태로 남는지, 3D 공간에서 두 물체가 얼마나 가까운지 따져 보는 일을 좋아합니다.</p></div>
+<dl><div><dt>지원 분야</dt><dd>로봇 기술지원, 로봇 SW·HW 개발 (2026 신입)</dd></div>
+<div><dt>학력</dt><dd>4년제 대학 기계공학과 졸업 (2026.2)</dd></div>
+<div><dt>교육</dt><dd>SSAFY 16기 Python 과정 (비전공 트랙)</dd></div>
+<div><dt>자격 준비</dt><dd>컴퓨터활용능력 1급 실기, 일반기계기사, 정보처리기사, AICE (취득 예정)</dd></div>
+<div><dt>이메일</dt><dd><a href="mailto:cacarun37@gmail.com">cacarun37@gmail.com</a></dd></div></dl></div>`
+
+const last = `<h2>직무 역량별 근거</h2><table>
+<tr><td>로봇 HW·SW 이해</td><td>추력 측정대의 구조·재료를 정하고 로드셀로 측정, 아두이노 입력 장치 설계</td><td>측정대, 입력 장치</td></tr>
+<tr><td>제어·응용 SW</td><td>PC 명령을 장치 동작으로 바꾸는 펌웨어와 통신 규칙, 비상 정지 설계</td><td>입력 장치</td></tr>
+<tr><td>3D 기하·좌표계</td><td>3D 모형 사이 거리 계산, 서로 다른 3D 자료의 좌표 맞춤, 단면 보기</td><td>3D 해부</td></tr>
+<tr><td>장애 진단</td><td>통신이 끊겼다 다시 연결될 때 눌린 입력부터 풀고 이어 가기</td><td>입력 장치</td></tr>
+<tr><td>기술 문서 작성</td><td>설계 문서와 결정 기록</td><td>여행 루트</td></tr></table>
+<h2 class="part">기계공학 경험</h2><div class="three">
+<div><h3>로드셀 추력 측정대</h3><p>로켓 동아리에서 추력을 재는 측정대를 3D로 설계해 만들었습니다. 강도 등을 따져 구조와 재료를 정하고, 로드셀로 추력을 쟀습니다.</p></div>
+<div><h3>공기질 감지·자동 제어</h3><p>미세먼지·CO₂ 센서 값에 따라 아두이노가 공조와 창문을 움직이는 팀 프로젝트입니다. 6~7명 팀의 일정과 역할 조율을 맡았습니다.</p></div>
+<div><h3>재료시험·수치해석</h3><p>수업에서 인장·경도·휨 시험으로 재료 특성을 구하고, MATLAB으로 방정식과 좌표 변환을 풀었습니다.</p></div></div>
+<p class="soft" style="margin-top:3mm">교육: 기계진동제어 교육, 미래 모빌리티 교육</p>
+<h2 class="part">SSAFY 자율주행 레이스</h2>
+<p style="margin-top:2mm">3명 팀에서 설계 아이디어와 구현을 맡았습니다. 주행 기록을 그림으로 그려 주는 디버깅 도구를 만들어, 숫자만 보고 추측하지 않고 문제를 눈으로 확인할 수 있게 했습니다.</p>
+<h2 class="part">기술</h2><dl style="margin-top:2mm">
+<div><dt>언어</dt><dd>Python, C/C++, JavaScript</dd></div><div><dt>하드웨어</dt><dd>Arduino, 시리얼 통신</dd></div>
+<div><dt>3D</dt><dd>three.js, Blender</dd></div><div><dt>앱·웹</dt><dd>PyQt6, FastAPI, Vue</dd></div>
+<div><dt>배포·도구</dt><dd>Git, pytest, Cloud Run, Cloudflare</dd></div></dl>
+<p class="part">저장소 주소가 없는 작품은 비공개입니다. 면접에서 코드와 실행 화면을 직접 보여 드릴 수 있습니다.</p>`
+
+const pages = [cover, full(by.hid), full(by.anatomy), full(by.travel), half(by.flight) + half(by.cloudhill), last]
+document.body.insertAdjacentHTML('beforeend', pages.map((html, i) => `<div class="page">${html}
+<div class="foot"><span><a href="${site}">lmg3111977.github.io</a></span><span><a href="https://github.com/lmg3111977">github.com/lmg3111977</a></span><span>${i + 1} / ${pages.length}</span></div></div>`).join(''))
+</script>
+</body>
+</html>

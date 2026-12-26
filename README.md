@@ -49,6 +49,10 @@ https://lmg3111977.github.io/ 에 공개되는 사이트입니다. main 브랜�
 - 글꼴 IBM Plex Sans KR은 Google Fonts에서 받습니다. 인터넷이 없으면 맑은 고딕으로 보입니다.
 - 작품 사진은 각 프로젝트를 실행한 화면입니다. [구름언덕 마을](https://github.com/lmg3111977/cloudhill-chrome)의 새 탭과 [이륙하라 16기](https://github.com/lmg3111977/ssafy-live-wallpaper-downloads)의 배경화면을 포함합니다.
 - assets/og.png는 링크를 공유할 때 보이는 그림입니다. 첫 화면이 크게 바뀌면 1200×630으로 다시 만듭니다.
-- portfolio.pdf는 소개에서 연결합니다. 소개나 작품을 바꾸면 PDF 내용도 확인합니다. img/anat-section-full.jpg는 PDF에서 연결하므로 지우지 않습니다.
+- portfolio.pdf는 소개에서 연결합니다. 원본은 [pdf.html](pdf.html)이며 작품 내용은 projects.js, 그림은 parts.js에서 읽습니다. 저절로 바뀌지 않으므로 소개나 작품을 고치면 PDF도 다시 만듭니다.
+  - 소개, 학력, 자격, 기술, 이메일은 index.html과 pdf.html에 따로 적혀 있으니 둘 다 고칩니다. 기간, 문제 해결 기록, 배운 점, 직무 역량은 pdf.html에만 있습니다.
+  - 작품을 추가하면 pdf.html의 pages에도 `half(by['sensor-log'])`처럼 넣습니다. 한 쪽에 두 개까지 들어갑니다. 한 쪽을 다 쓰는 `full`은 more에 기간(period), 문제 해결 기록(fix), 배운 점(learned)을 적은 작품에만 씁니다.
+- PDF를 다시 만들려면 Chrome에서 pdf.html을 열고 인쇄(Ctrl+P)에서 "PDF로 저장"을 고릅니다. 용지는 A4, 여백은 없음, 배경 그래픽은 켭니다. 글이 잘리거나 아래쪽 주소와 겹치지 않는지 모든 쪽을 확인한 뒤, 이 폴더의 portfolio.pdf에 덮어씁니다. 작품이 6개가 되면 첫 쪽이 넘치므로 pdf.html의 사진 높이(.tiles)를 줄입니다.
+- img/anat-section-full.jpg는 PDF에 쓰고 연결하므로 지우지 않습니다.
 - 이 저장소는 공개입니다. 실명, 전화번호 같은 개인정보는 넣지 않습니다. 공개하는 연락처는 이메일 하나입니다.
 - googlef49df39d4f6ca765.html은 Google Search Console 소유 확인 파일이므로 지우지 마세요.
